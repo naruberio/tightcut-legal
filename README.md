@@ -3,10 +3,10 @@
 | 項目 | 内容 |
 | --- | --- |
 | 作成日 | 2026-09-23 |
-| 更新日 | 2026-11-15 |
-| バージョン | 2026.11.15 |
+| 更新日 | 2026-12-04 |
+| バージョン | 2026.12.04 |
 | 作成者 | 大森 |
-| 更新者 | Claude（@大森 の指示・KAN-1242） |
+| 更新者 | Claude（@大森 の指示・KAN-1262） |
 
 iOS アプリ「Tightcut」（動画の無音カット・買い切り）のプライバシーポリシー・利用規約・サポートを
 公開するための GitHub Pages 用リポジトリです。Jira: **KAN-833**（エピック KAN-814）。
@@ -67,12 +67,17 @@ App Store 提出版と一致させる。とくに次の記述は `tightcut-app` 
 | 記述 | 実装側の根拠 |
 | --- | --- |
 | 通信ゼロ・第三者 SDK ゼロ | Swift ソースに `URLSession` が 0 件。`https://` は設定画面（`SettingsView.swift`）の `Link` 2 件のみで、ブラウザで開く。外部パッケージは `project.yml` の `packages: {}`（0 件） |
-| 写真ライブラリは**書き込みのみ** | `PhotoLibrarySaver.swift` の `.addOnly` / `Info.plist` に `NSPhotoLibraryAddUsageDescription` のみ |
+| 写真ライブラリは**書き込みのみ** | `PhotoLibrarySaver.swift` の `.addOnly` / 写真の権限の文言は `Info.plist` の `NSPhotoLibraryAddUsageDescription` のみ |
+| 「話し言葉も見る」（1.0.2 から・既定はオフ）は端末の中だけで認識し、言葉はメモリにだけ持つ。権限は初めてオンにしたときだけ求める | `SpeechRecognizerGateway.swift` の `requiresOnDeviceRecognition = true`・`Info.plist` の `NSSpeechRecognitionUsageDescription`（訳は `InfoPlist.xcstrings`）。根拠の文書は tightcut-app の `docs/design-retake-filler.md` §6.4・§6.6・§8.3・§10 と `docs/decisions.md` の D-39 |
+| 「人の声で判定する」（1.0.2 から・既定はオン）は iOS の音の分類器で、言葉を取り出さない | tightcut-app の `docs/decisions.md` の D-38（`VoiceActivityReader`） |
+| 「音量」（1.0.2 から・既定はオフ）は端末の上で、「揃える」なら素材全体の音の大きさを測って目標に合わせ、「上げる」なら決めた量だけ足す。山は −1 dBFS。音声から言葉を探さない | tightcut-app の `VolumeController.swift`・`VolumeStageRunner.swift`・`AudioGainRenderer.swift`（測るのは「揃える」だけ）、Core の `LoudnessMeter`・`VolumePlanner`・`VolumeProcessor` → `PeakLimiter`（天井は `VolumeSettings.ceilingDB` = −1）（`docs/decisions.md` の D-44） |
+| 「顔を隠す」（1.0.2 から・既定はオフ）は顔の**位置（枠）だけ**を見つけ、誰かは見分けない。調整を開くとプレビューの 1 コマで、オンで書き出すと動画のコマで探す。「顔を自動で隠す」がオフなら顔は探さない。プレートは横長の四角と文字の位置を探し、**文字は読まない**。枠と手直しはメモリだけで、別の素材を開く・「最初から」で手放す。権限は要らない | `RedactionDetector.swift`（`VNDetectFaceRectanglesRequest`・`VNDetectRectanglesRequest`・`VNDetectTextRectanglesRequest`。`VNRecognizeTextRequest` は使っていない）・`MosaicController.swift`（`reset` で `settings.clearEdits()`。保存するのは `Keys` の 4 つだけ）・`MosaicAdjustView.swift` の `onAppear` → `prepareProbe`（`probeSeconds` を動かすと探し直す）・`AppModel.swift` の `open` / `startOver` が `mosaic.reset` を呼ぶ（D-45） |
+| 評価の依頼は、書き出しの成功が 3・15・50 回に届いたとき完了画面で OS 標準の `requestReview` を呼ぶだけ。前に独自の質問を挟まず、評価の結果は受け取らない | `ReviewPromptRecorder.swift`・`ExportResultView.swift`（`@Environment(\.requestReview)`。保存・共有を始めたら出さない `userStartedAction`）・`AppModel.swift` の `recordExportSuccess`（数えるのは成功だけ）・Core の `ReviewPromptState`（D-43） |
 | Required Reason API は 2 つ | `PrivacyInfo.xcprivacy` の `CA92.1` / `0A2A.1` |
 | 写真の動画は一時フォルダへ複製、ファイルは置き場所のまま読む | `ImportView.swift`（`PickedMedia` が `TemporaryWorkspace.inputsRoot` へ複製・`fileImporter` はセキュリティスコープで読む） |
 | 複製は別の素材を開く／「最初から」で消え、遅くとも次の起動で消える | `AppModel.swift` の `open` / `startOver`（`TemporaryWorkspace.purgeInputs`）・`TightcutApp.swift` の `TemporaryWorkspace.purgeStaleSessions()` |
 | 仕上がりは Application Support に最新 1 本だけ・バックアップ対象外・起動時に片づける | `ExportStore.swift`（`isExcludedFromBackup`）・`TightcutApp.swift` の `ExportStore.purge()` |
-| UserDefaults に覚える値の一覧 | `AppModel.swift` の `Keys` と、切り抜きの精度の `SegmentationQuality.storageKey`（`BackgroundVideoPipeline.swift`。読み書きは `AppModel.swift`）。**`Keys` だけを見ると 1 つ漏れる** |
+| UserDefaults に覚える値の一覧 | `AppModel.swift` の `Keys`、`SpeechCutController.swift` の `Keys`（`speech.enabled`・`speech.language`）と、切り抜きの精度の `SegmentationQuality.storageKey`（`BackgroundVideoPipeline.swift`。読み書きは `AppModel.swift`）、1.0.2 で足した `MosaicController.swift` の `Keys`（`mosaic.style`・`mosaic.strength`・`mosaic.faces`・`mosaic.plates`）・`VolumeController.swift` の `Keys`（`volume.mode`・`volume.target`・`volume.boostDB`）・`ReviewPromptRecorder.swift` の `Keys`（`reviewPrompt.successCount`・`reviewPrompt.promptedCount`）。**`AppModel` の `Keys` だけを見ると 12 個漏れる** |
 
 App Privacy（ASC の「Appのプライバシー」）の公開は **API では行えない**（ASC の UI 操作）。
 ここに書いた内容と ASC 側の申告を食い違わせないこと。
