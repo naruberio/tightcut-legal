@@ -9,7 +9,7 @@
 <body>
   <p class="meta"><a href="privacy-policy-ja.html" lang="ja" hreflang="ja">日本語版</a> · <a href="index.html">Tightcut home</a></p>
   <h1>Privacy Policy — Tightcut</h1>
-  <p class="meta">Revised 8 November 2026</p>
+  <p class="meta">Revised 4 December 2026</p>
 
   <p>This is Naruberio LLC&#39;s account of what becomes of information when you use <strong>Tightcut</strong>, our
   iPhone app for cutting the pauses out of recordings.</p>
@@ -49,8 +49,22 @@
     anywhere, and no picture is used to train anything.</li>
     <li><strong>Playing it backwards.</strong> The frames and the sound are rewritten in reverse order on the
     phone.</li>
+    <li><strong>Setting the volume.</strong> With <strong>Volume</strong> switched on, Tightcut works out how loud
+    the whole clip is, on the phone, and then either brings it to the <strong>Target</strong> you pick
+    (<strong>Even out</strong>) or raises it by the <strong>Amount</strong> you set (<strong>Turn up</strong>), holding
+    peaks at −1 dBFS. Only the level of the sound changes. The sound is not searched for words, and the picture is
+    left as it is.</li>
+    <li><strong>Hiding faces and license plates.</strong> With <strong>Hide faces</strong> switched on, Apple&#39;s
+    Vision framework looks through the frames on this iPhone and reports where each face sits, as a box and
+    nothing more; a box says nothing about whose face it is. Tightcut keeps no description of anybody&#39;s features,
+    and no face is matched against another picture or person. If you also turn on <strong>Also hide license plates (low
+    accuracy)</strong>, Vision looks for wide rectangles and for places where lettering appears; the lettering is
+    located, never read. These boxes, together with any you add or take away by hand, serve only to cover those
+    spots in the export with <strong>Mosaic</strong> or <strong>Blur</strong>. They live in the app&#39;s memory for
+    the clip you have open and are let go when you open another clip or tap Start over. They are never written to
+    a file and never leave the phone.</li>
   </ul>
-  <p>The words recognised for those suggestions serve only to pick them and to label each row of the list. They
+  <p>The words recognised for the Also check speech suggestions serve only to pick them and to label each row of the list. They
   are held in the app&#39;s memory and nowhere else — not in a file, not in its settings, not in a log — and they
   are thrown away when you open another clip, tap Start over, or turn Also check speech off. Neither the sound nor
   the words leave the phone. Tightcut does not hand you a transcript or captions.</p>
@@ -81,10 +95,19 @@
   turn it on, a single sentence appears in the sheet saying that the clip&#39;s speech will be listened to here on
   this iPhone to find candidates, with <strong>Continue</strong> and <strong>Not Now</strong>. iOS puts its own
   question to you only after Continue; Tightcut never raises it at launch or when you bring in a clip. If you say
-  no, or choose Not Now, the switch goes back to off. Removing silence, changing the background and playing a clip
-  backwards all work without this permission.</p>
+  no, or choose Not Now, the switch goes back to off. Removing silence, Volume, Hide faces, changing the background
+  and playing a clip backwards all work without this permission.</p>
   <p>Beyond add-only Photos access and Speech Recognition, Tightcut never asks for the camera, the microphone, contacts, location, Health or
-  Bluetooth.</p>
+  Bluetooth. Hide faces needs no permission of its own, because it looks only at the clip you brought in.</p>
+
+  <h3>The rating request</h3>
+  <p>When the number of exports that finished reaches 3, then 15, then 50, the <strong>Export finished</strong>
+  screen passes Apple&#39;s standard rating request to iOS (if you leave that screen before it gets the chance, the
+  next finished export tries again). Whether it really appears is up to iOS, which also caps how many such requests one app may
+  show; you can switch them off for every app in the Settings app, under App Store. Tightcut puts no question of its
+  own in front of it, and no answer comes back to the app: it cannot see whether you left stars, or how many. To
+  know when to ask, it keeps two numbers in its settings on the phone: how many exports have finished, and how many
+  of those three points it has used. Stars or written words you choose to submit travel from iOS to Apple.</p>
 
   <h2 id="collected">What the app sends Naruberio: nothing</h2>
   <p>Tightcut <strong>collects no personal information</strong>. Going through it type by type:</p>
@@ -95,6 +118,10 @@
     sent.</li>
     <li><strong>Words recognised from speech</strong> — not collected: they exist only in the app&#39;s memory on
     the phone while you work on a clip.</li>
+    <li><strong>Where faces and license plates appear in a clip</strong> — not collected: those boxes, too, stay in
+    the app&#39;s memory on the phone for the clip you are working on.</li>
+    <li><strong>Stars and written reviews</strong> — not collected by Tightcut: if you leave some, Apple receives
+    them and shows them on the App Store.</li>
     <li><strong>Location</strong> — not collected: no feature uses it.</li>
     <li><strong>Identifiers for your device or for advertising</strong> — not collected: there is no tracking and no
     advertising.</li>
@@ -112,7 +139,9 @@
     <tr><th>Reason code</th><th>Interface</th><th>Used for</th></tr>
     <tr><td><code>CA92.1</code></td><td>UserDefaults</td><td>Keeping your choices for next time: sensitivity, a level
     you set yourself, breathing room, whether to detect voices, whether to check speech and in which language, speed,
-    order, sound, and cutout quality</td></tr>
+    order, sound, cutout quality, the volume method, target and amount, and how to hide, how strongly, and whether to
+    look for faces and license plates. Also the two numbers behind the rating request: exports finished, and points
+    used</td></tr>
     <tr><td><code>0A2A.1</code></td><td>File timestamps</td><td>Creating and deleting Tightcut&#39;s own working
     files, and keeping them out of device backups</td></tr>
   </table>
@@ -123,9 +152,10 @@
   kind. The two links in Settings, to this policy and to the terms, open in your web browser when tapped; the
   browser loads those pages, not Tightcut.</p>
   <p>For the app itself, the one company involved is Apple, which runs the App Store you buy Tightcut through and
-  takes the payment.
-  Your card details stay with Apple — they are never shown to us. That purchase falls under Apple&#39;s own privacy
-  policy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></p>
+  takes the payment. Apple is also the one that displays the rating request and collects whatever you submit
+  through it.
+  Your card details stay with Apple — they are never shown to us. That purchase, and any rating, fall under
+  Apple&#39;s own privacy policy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></p>
   <p>Tightcut is <strong>paid for once, up front</strong>. There is <strong>nothing to buy inside it, no
   subscription, and no advertising</strong>.</p>
 
