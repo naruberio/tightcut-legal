@@ -18,7 +18,7 @@
   done on the phone. Since the app sends us nothing, nothing from it sits with us that could leak, be sold, or be
   demanded from us.</p>
 
-  <p><strong>What this revision adds.</strong> Tightcut can now tell whether a stretch of sound is a human voice
+  <p><strong>What this revision adds.</strong> From version 1.0.2, Tightcut can tell whether a stretch of sound is a human voice
   (<strong>Detect voices</strong>), suggest restarted sentences and filler sounds using speech recognition on the
   phone (<strong>Also check speech</strong>, off until you turn it on, and the one feature that asks for Speech
   Recognition access), set the volume (<strong>Volume</strong>), find faces and license plates to cover them
@@ -39,10 +39,10 @@
 
   <h3>Working on it</h3>
   <ul>
-    <li><strong>Finding the silence.</strong> Tightcut tracks how loud the sound is over time, on the phone. While
-    <strong>Detect voices</strong> is on (as it is at first), a sound classifier that comes with iOS also judges
-    whether each short stretch sounds like a human voice. That check yields no words and runs on the phone too.
-    Neither step works out who is speaking.</li>
+    <li><strong>Finding the silence.</strong> Tightcut tracks how loud the sound is over time, on the phone. When you
+    open a clip with sound, a sound classifier that comes with iOS also judges, on the phone, whether each short
+    stretch sounds like a human voice; <strong>Detect voices</strong> (on at first) decides whether that judgement is
+    used when placing the cuts. That check yields no words. Neither step works out who is speaking.</li>
     <li><strong>Suggesting restarted sentences and filler sounds.</strong> This happens only if you turn on
     <strong>Also check speech</strong> in the silence settings; it is off until you do. Tightcut then passes the
     spoken stretches of the clip, one at a time, to Apple&#39;s speech recognizer on this iPhone, which is told to
